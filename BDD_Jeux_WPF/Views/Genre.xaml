@@ -1,0 +1,149 @@
+﻿<Window x:Class="BDD_Jeux_WPF.Views.Genre"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:BDD_Jeux_WPF.ViewModels"
+        mc:Ignorable="d"
+        Title="{Binding TitreAction}"
+        Height="450" Width="700"
+        WindowStartupLocation="CenterScreen">
+
+   
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITRE -->
+        <TextBlock Text="Gestion des Genres"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+
+        <!-- DATAGRID -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Genres}"
+                  SelectedItem="{Binding GenreSelectionne, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" 
+                                    Binding="{Binding IDGENRE}" 
+                                    Width="80"/>
+                <DataGridTextColumn Header="Nom" 
+                                    Binding="{Binding NOM}" 
+                                    Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- BOUTONS D'ACTION -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,10">
+
+            <Button Content="Ajouter un genre"
+                    Command="{Binding AjouterCommand}"
+                    Width="130" Height="35" Margin="5"
+                    FontSize="12"/>
+
+            <Button Content="Lister les genres"
+                    Command="{Binding ListerCommand}"
+                    Width="130" Height="35" Margin="5"
+                    FontSize="12"/>
+
+            <Button Content="Modifier un genre"
+                    Command="{Binding ModifierCommand}"
+                    Width="140" Height="35" Margin="5"
+                    FontSize="12"/>
+
+            <Button Content="Rechercher un genre"
+                    Command="{Binding RechercherCommand}"
+                    Width="150" Height="35" Margin="5"
+                    FontSize="12"/>
+
+            <Button Content="Supprimer un genre"
+                    Command="{Binding SupprimerCommand}"
+                    Width="140" Height="35" Margin="5"
+                    FontSize="12"/>
+        </StackPanel>
+
+        <!-- FORMULAIRE DE SAISIE -->
+        <GroupBox Grid.Row="3"
+                  Header="Détails du genre"
+                  Padding="10"
+                  Margin="0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Nom du genre -->
+                <TextBlock Text="Nom :" 
+                           Grid.Column="0" 
+                           VerticalAlignment="Center" 
+                           Margin="5"/>
+                <TextBox Text="{Binding Nom, UpdateSourceTrigger=PropertyChanged}"
+                         Grid.Column="1"
+                         IsEnabled="{Binding IsFormEnabled}"
+                         Margin="5" Height="26"/>
+
+                <!-- Recherche par nom -->
+                <TextBlock Text="Recherche :" 
+                           Grid.Column="2" 
+                           VerticalAlignment="Center" 
+                           Margin="5"/>
+                <TextBox Text="{Binding NomRecherche, UpdateSourceTrigger=PropertyChanged}"
+                         Grid.Column="3"
+                         IsEnabled="{Binding IsNomRechercheEnabled}"
+                         Margin="5" Height="26"/>
+
+                <!-- Boutons Valider / Annuler -->
+                <StackPanel Orientation="Horizontal"
+                            Grid.Column="4"
+                            HorizontalAlignment="Right"
+                            Margin="5">
+                    <Button Content="Valider"
+                            Command="{Binding ValiderCommand}"
+                            Width="80" Height="30" Margin="5"
+                            FontSize="12"/>
+                    <Button Content="Annuler"
+                            Command="{Binding AnnulerCommand}"
+                            Width="80" Height="30" Margin="5"
+                            FontSize="12"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- BARRE DE STATUT -->
+        <StatusBar Grid.Row="4" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock>
+                    <Run Text="Nombre de genres : "/>
+                    <Run Text="{Binding Genres.Count, Mode=OneWay}"/>
+                </TextBlock>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock>
+                    <Run Text="Mode :  "/>
+                    <Run Text="{Binding ModeActuel, Mode=OneWay}"/>
+                </TextBlock>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

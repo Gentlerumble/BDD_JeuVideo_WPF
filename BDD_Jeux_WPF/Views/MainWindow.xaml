@@ -1,0 +1,174 @@
+﻿<Window x:Class="BDD_Jeux_WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Collection de Jeux Vidéo"
+        Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        MouseMove="Window_MouseMove"
+        MouseLeave="Window_MouseLeave">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- EN-TÊTE -->
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="{Binding CouleurBanniere}" Offset="0"/>
+                    <GradientStop Color="{Binding CouleurBanniereFin}" Offset="1"/>
+                </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="{Binding TitreApplication}"
+                       FontFamily="Comic Sans MS"
+                       FontSize="42"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,20,0,20">
+                    <TextBlock.Foreground>
+                        <SolidColorBrush Color="{Binding CouleurTitre}"/>
+                        </TextBlock.Foreground>
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="3" Color="Black" Opacity="0.3"/>
+                        </TextBlock.Effect>
+            </TextBlock>
+        </Border>
+
+        <!-- CONTENU PRINCIPAL -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- COLONNE GAUCHE :  Navigation -->
+            <GroupBox Grid.Column="0" Header="Gestion des Tables" Margin="5" FontSize="14" FontWeight="SemiBold">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Que voulez-vous consulter ?" FontSize="14" Margin="0,0,0,15"/>
+                    <Button Content="Jeux Vidéo" Command="{Binding OuvrirJeuxCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Consoles" Command="{Binding OuvrirConsolesCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Genres" Command="{Binding OuvrirGenresCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Acheteurs" Command="{Binding OuvrirAcheteursCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Vendeurs" Command="{Binding OuvrirVendeursCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Achats" Command="{Binding OuvrirAchatsCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                    <Button Content="Ventes" Command="{Binding OuvrirVentesCommand}" Height="40" Margin="0,3" FontSize="13"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- COLONNE CENTRALE : Statistiques -->
+            <GroupBox Grid.Column="1" Header="Statistiques en temps réel" Margin="5" FontSize="14" FontWeight="SemiBold">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <!-- Collection -->
+                        <TextBlock Text="COLLECTION" FontWeight="Bold" FontSize="13" Margin="0,5,0,5"/>
+                        <Border Background="#F5F5F5" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Nombre de jeux :  " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding NombreJeux}" Foreground="#2196F3" FontWeight="Bold" FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Valeur totale : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding ValeurCollection, StringFormat={}{0:N2} €}" Foreground="#FF9800" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Note moyenne : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding NoteMoyenne, StringFormat={}{0:N1}/10}" Foreground="#9C27B0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Finances -->
+                        <TextBlock Text="FINANCES" FontWeight="Bold" FontSize="13" Margin="0,5,0,5"/>
+                        <Border Background="#F5F5F5" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Total achats : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding TotalAchats, StringFormat={}{0:N2} €}" Foreground="#F44336"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Total ventes :  " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding TotalVentes, StringFormat={}{0:N2} €}" Foreground="#4CAF50"/>
+                                </StackPanel>
+                                <Separator Margin="0,8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="BÉNÉFICE TOTAL : " FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding BeneficeFormate}" 
+                                               Foreground="{Binding BeneficeBrush}" 
+                                               FontWeight="Bold" FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Ce mois : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding BeneficeMoisFormate}" 
+                                               Foreground="{Binding BeneficeMoisBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Tendances -->
+                        <TextBlock Text="TENDANCES" FontWeight="Bold" FontSize="13" Margin="0,5,0,5"/>
+                        <Border Background="#F5F5F5" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Jeu le plus cher : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding JeuPlusCher}" Foreground="#E91E63" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Console populaire : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding ConsolePopulaire}" Foreground="#00BCD4"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Genre populaire : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding GenrePopulaire}" Foreground="#8BC34A"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Meilleur acheteur : " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding MeilleurAcheteur}" Foreground="#FF5722" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Rafraîchir -->
+                        <Button Content="Rafraîchir" Command="{Binding RafraichirStatistiquesCommand}" Height="35" Margin="0,5" FontSize="12"/>
+                        <TextBlock HorizontalAlignment="Center" FontSize="11" Foreground="Gray">
+                            <Run Text="Dernière MAJ : "/><Run Text="{Binding DerniereMAJ}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </ScrollViewer>
+            </GroupBox>
+
+            <!-- COLONNE DROITE :  Fonctionnalités -->
+            <GroupBox Grid.Column="2" Header="Fonctionnalités" Margin="5" FontSize="14" FontWeight="SemiBold">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Actions supplémentaires" FontSize="14" Margin="0,0,0,15"/>
+                    <Button Content="Chiffre d'Affaires" Command="{Binding AfficherChiffreAffairesCommand}" Height="45" Margin="0,5" FontSize="13"/>
+                    <Button Content="Exporter en HTML" Command="{Binding ExporterHtmlCommand}" Height="45" Margin="0,5" FontSize="13"/>
+                    <Button Content="Correspondances" Command="{Binding AfficherCorrespondancesCommand}" Height="45" Margin="0,5" FontSize="13"/>
+                    <Separator Margin="0,15"/>
+                    <Button Content="Aide" Command="{Binding AfficherAideCommand}" Height="45" Margin="0,5" FontSize="13" Background="#FF2196F3" Foreground="White"/>
+                    <TextBlock Text="Déplacez la souris pour changer la couleur !" FontSize="10" FontStyle="Italic" Foreground="Gray" HorizontalAlignment="Center" Margin="0,20,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <!-- PIED DE PAGE -->
+        <Border Grid.Row="2" Background="#FF333333" Padding="10">
+            <Grid>
+                <TextBlock Text="Architecture MVVM - WPF . NET 8" Foreground="White" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Bénéfice :  " Foreground="White" FontSize="12"/>
+                    <TextBlock Text="{Binding BeneficeFormate}" Foreground="{Binding BeneficeBrush}" FontSize="12" FontWeight="Bold"/>
+                </StackPanel>
+                <TextBlock Text="© 2026 - Collection de Léo" Foreground="White" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
